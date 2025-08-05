@@ -1,0 +1,1 @@
+Atualização de uma atividade que eu fiz em 2022. Trata-se de um jogo de obstáculos, semelhante ao Flappy Bird. Nessa nova versão, o jogo conta com pontuação, com um botão de "restart" e com a possibilidade de jogar com as setas do teclado.
