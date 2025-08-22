@@ -51,11 +51,9 @@
 <script>
 var myGamePiece;
 var myObstacles = [];
-var mySound;
 var score = 0;
 function startGame() {
     myGamePiece = new component(30, 30, "violet", 10, 120);
-    mySound = new sound("bounce.mp3");
     myGameArea.start();
     score = 0;
     updateScore();
@@ -114,7 +112,6 @@ function updateGameArea() {
     var x, height, gap, minHeight, maxHeight, minGap, maxGap;
     for (i = 0; i < myObstacles.length; i += 1) {
         if (myGamePiece.crashWith(myObstacles[i])) {
-            mySound.play();
             myGameArea.stop();
             return;
         } 
@@ -144,20 +141,6 @@ function updateGameArea() {
 }
 function updateScore() {
     document.getElementById("scoreDisplay").innerHTML = "Pontuação: " + Math.floor(score);
-}
-function sound(src) {
-    this.sound = document.createElement("audio");
-    this.sound.src = src;
-    this.sound.setAttribute("preload", "auto");
-    this.sound.setAttribute("controls", "none");
-    this.sound.style.display = "none";
-    document.body.appendChild(this.sound);
-    this.play = function(){
-        this.sound.play();
-    }
-    this.stop = function(){
-        this.sound.pause();
-    }    
 }
 function everyinterval(n) {
     return (myGameArea.frameNo / n) % 1 === 0;
